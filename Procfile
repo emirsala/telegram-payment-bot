@@ -1,0 +1,1 @@
+web: python3 payment_bot.py

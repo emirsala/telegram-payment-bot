@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درگاه پرداخت PayPing</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        .warning-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .pay-button {
+            background: #00b894;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        .pay-button:hover {
+            background: #00a085;
+        }
+        .cancel-button {
+            background: #e17055;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        .cancel-button:hover {
+            background: #d63031;
+        }
+        .amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3436;
+            margin: 20px 0;
+        }
+        .gateway {
+            color: #636e72;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💳 درگاه پرداخت</h1>
+        <div class="amount">مبلغ: <span id="amount">۱۰۰,۰۰۰</span> تومان</div>
+        <div class="gateway">درگاه: PayPing</div>
+        
+        <div class="warning">
+            <div class="warning-icon">⚠️</div>
+            <strong>اخطار مهم:</strong><br>
+            🔒 اگر VPN شما روشن است، لطفاً آن را خاموش کنید.<br>
+            🌐 اگر از پروکسی تلگرام استفاده می‌کنید مشکلی نیست.<br>
+            💳 درگاه‌های پرداخت ایرانی با VPN کار نمی‌کنند.
+        </div>
+        
+        <a href="#" id="payLink" class="pay-button">✅ پرداخت</a>
+        <button onclick="window.close()" class="cancel-button">❌ انصراف</button>
+        
+        <div style="margin-top: 30px; font-size: 12px; color: #636e72;">
+            این پرداخت در Web App تلگرام انجام می‌شود
+        </div>
+    </div>
+
+    <script>
+        // دریافت پارامترها از URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const amount = urlParams.get('amount') || '100000';
+        const gateway = urlParams.get('gateway') || 'payping';
+        const paymentId = urlParams.get('payment_id') || 'test';
+        
+        // نمایش مبلغ
+        document.getElementById('amount').textContent = parseInt(amount).toLocaleString('fa-IR');
+        
+        // ساخت لینک پرداخت
+        const payUrl = `https://api.payping.ir/v2/pay/start/${paymentId}`;
+        document.getElementById('payLink').href = payUrl;
+        
+        // ارسال پیام به تلگرام برای بستن Web App
+        function closeWebApp() {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.close();
+            } else {
+                window.close();
+            }
+        }
+        
+        // بررسی وضعیت Web App
+        if (window.Telegram && window.Telegram.WebApp) {
+            console.log('Web App تلگرام فعال است');
+        } else {
+            console.log('در حالت معمولی اجرا می‌شود');
+        }
+    </script>
+</body>
+</html>

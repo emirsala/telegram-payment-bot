@@ -1,0 +1,11 @@
+# Railway Button Configuration
+button:
+  label: Deploy on Railway
+  url: https://railway.app/new/template
+  env:
+    - name: BOT_TOKEN
+      description: Your Telegram Bot Token from @BotFather
+      required: true
+    - name: PAYPING_MERCHANT
+      description: Your PayPing Merchant Code
+      required: true
